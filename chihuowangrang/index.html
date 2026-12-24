@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>吃货网_美食推荐与探店指南_吃货网美食社区</title>
+<meta name="description" content="吃货网是面向美食爱好者的在线社区，提供美食推荐、探店指南、菜谱分享与餐厅点评，帮你发现值得专程前往的美味。">
+<meta name="keywords" content="吃货网,美食,美食推荐,探店,菜谱,餐厅点评">
+<meta name="author" content="吃货网">
+<meta property="og:title" content="吃货网_美食推荐与探店指南_吃货网美食社区">
+<meta property="og:description" content="吃货网汇集美食推荐、探店指南与菜谱分享，帮你发现值得专程前往的美味。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.chihuowang.example/">
+<style>
+:root{
+  --brand:#d2452f;
+  --brand-dark:#a5321f;
+  --brand-light:#fdEEE9;
+  --accent:#f0a03c;
+  --ink:#23252b;
+  --ink-soft:#4a4f59;
+  --ink-mute:#7b828e;
+  --line:#e6e8ec;
+  --bg:#f7f8fa;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 4px 18px rgba(35,37,43,.08);
+  --shadow-lg:0 14px 38px rgba(35,37,43,.14);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(92%,var(--max));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;border-radius:0 0 8px 0;z-index:99}
+.skip:focus{left:0}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.02em;
+  color:var(--brand);display:flex;align-items:center;gap:.45rem;text-decoration:none;
+}
+.logo .dot{width:.62rem;height:.62rem;border-radius:50%;background:var(--accent);display:inline-block}
+.logo:hover{text-decoration:none}
+.nav-toggle{
+  margin-left:auto;display:none;background:var(--brand-light);border:1px solid #f3c7bd;
+  color:var(--brand-dark);border-radius:10px;padding:.42rem .8rem;font-weight:600;
+}
+.main-nav{margin-left:auto}
+.main-nav ul{list-style:none;display:flex;gap:.2rem;margin:0;padding:0;flex-wrap:wrap}
+.main-nav a{
+  display:block;padding:.45rem .8rem;border-radius:9px;color:var(--ink-soft);
+  font-weight:600;font-size:.95rem;transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--brand-light);color:var(--brand-dark);text-decoration:none}
+.main-nav a[aria-current="true"]{background:var(--brand);color:#fff}
+
+/* Hero */
+.hero{
+  background:linear-gradient(135deg,#fff5f1 0%,#f7f8fa 60%);
+  padding:3.2rem 0 2.6rem;
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center}
+.hero h1{font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.3;margin:0 0 .8rem;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p.lead{font-size:1.02rem;color:var(--ink-soft);margin:0 0 1.4rem}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:.72rem 1.4rem;border-radius:11px;font-weight:700;border:2px solid transparent;
+  transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(210,69,47,.28)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);text-decoration:none}
+.btn-ghost{border-color:#e5b9ae;color:var(--brand-dark);background:#fff}
+.btn-ghost:hover{background:var(--brand-light);transform:translateY(-2px);text-decoration:none}
+.hero-figure{border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg);background:#fff}
+.hero-stats{display:flex;gap:1.8rem;margin-top:1.6rem;flex-wrap:wrap}
+.hero-stats div{min-width:88px}
+.hero-stats strong{display:block;font-size:1.5rem;color:var(--brand-dark);line-height:1.2}
+.hero-stats span{font-size:.85rem;color:var(--ink-mute)}
+
+/* Sections */
+section{padding:3.4rem 0}
+.section-head{max-width:760px;margin-bottom:1.9rem}
+.section-head h2{font-size:clamp(1.35rem,2.4vw,1.85rem);margin:0 0 .5rem;line-height:1.35}
+.section-head p{color:var(--ink-soft);margin:0}
+.kicker{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.16em;
+  color:var(--brand-dark);background:var(--brand-light);padding:.24rem .7rem;border-radius:999px;margin-bottom:.7rem;
+}
+.alt-bg{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* Filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-bottom:1.5rem}
+.tag-btn{
+  background:#fff;border:1px solid var(--line);color:var(--ink-soft);
+  padding:.38rem .95rem;border-radius:999px;font-size:.9rem;font-weight:600;transition:.2s;
+}
+.tag-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.tag-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.filter-note{font-size:.88rem;color:var(--ink-mute);margin-left:auto}
+
+/* Cards */
+.grid{display:grid;gap:1.25rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid var(--line);display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.card figure{margin:0;overflow:hidden;aspect-ratio:16/10;background:#f0f1f4}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.06)}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0;font-size:1.08rem;line-height:1.4}
+.card-meta{display:flex;gap:.5rem;flex-wrap:wrap;font-size:.8rem;color:var(--ink-mute)}
+.badge{background:#f3f4f7;color:var(--ink-soft);padding:.1rem .55rem;border-radius:999px;font-weight:600}
+.badge.hot{background:#fdece7;color:var(--brand-dark)}
+.card-body p{margin:0;color:var(--ink-soft);font-size:.93rem;flex:1}
+.card-actions{display:flex;gap:.5rem;align-items:center;padding-top:.35rem;border-top:1px dashed var(--line);margin-top:.4rem}
+.icon-btn{
+  background:#f7f8fa;border:1px solid var(--line);border-radius:9px;padding:.34rem .7rem;
+  font-size:.85rem;color:var(--ink-soft);font-weight:600;display:inline-flex;align-items:center;gap:.35rem;transition:.18s;
+}
+.icon-btn:hover{background:var(--brand-light);border-color:#ecc3ba;color:var(--brand-dark)}
+.icon-btn.liked{background:var(--brand);border-color:var(--brand);color:#fff}
+.icon-btn.saved{background:#fff4e5;border-color:#f2c98a;color:#a96b12}
+.card.hide{display:none}
+
+/* Article list */
+.article-list{display:grid;gap:1rem}
+.article-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;
+  box-shadow:var(--shadow);transition:.2s;
+}
+.article-item:hover{box-shadow:var(--shadow-lg)}
+.article-item h3{margin:0 0 .35rem;font-size:1.12rem}
+.article-item p{margin:0 0 .6rem;color:var(--ink-soft);font-size:.94rem}
+.article-foot{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;font-size:.83rem;color:var(--ink-mute)}
+details.faq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.2rem 1.1rem;box-shadow:var(--shadow)}
+details.faq summary{cursor:pointer;font-weight:700;padding:.85rem 0;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"＋";color:var(--brand);font-weight:800}
+details.faq[open] summary::after{content:"－"}
+details.faq p{margin:0 0 1rem;color:var(--ink-soft);font-size:.94rem}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,1.4rem);
+  background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:11px;font-size:.9rem;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.28s;z-index:80;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Back to top */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;font-weight:800;
+  box-shadow:0 8px 22px rgba(210,69,47,.34);opacity:0;pointer-events:none;transition:.25s;z-index:70;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand-dark)}
+
+/* Footer */
+footer.site-footer{background:#23252b;color:#c9ced8;padding:2.6rem 0 1.4rem;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+footer .logo{color:#fff}
+footer h4{color:#fff;margin:0 0 .7rem;font-size:.98rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.42rem;font-size:.9rem}
+footer a{color:#c9ced8}
+footer a:hover{color:#fff}
+.footer-about p{font-size:.9rem;color:#a3aab6;max-width:34ch}
+.copyright{border-top:1px solid #3a3d45;margin-top:2rem;padding-top:1rem;font-size:.82rem;color:#828a97;text-align:center}
+
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .main-nav{width:100%;margin-left:0;display:none}
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:.1rem;padding:.5rem 0 .8rem}
+  .main-nav a{padding:.6rem .8rem;border-radius:8px}
+  .hero{padding:2.2rem 0 2rem}
+  .hero-grid{grid-template-columns:1fr;gap:1.5rem}
+  .hero-figure{order:-1}
+  section{padding:2.4rem 0}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:1.4rem}
+  .hero-stats{gap:1.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"吃货网",
+  "alternateName":"吃货网美食社区",
+  "url":"https://www.chihuowang.example/",
+  "description":"吃货网是面向美食爱好者的在线社区，提供美食推荐、探店指南、菜谱分享与餐厅点评。",
+  "publisher":{"@type":"Organization","name":"吃货网","url":"https://www.chihuowang.example/"},
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.chihuowang.example/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="吃货网 首页"><span class="dot" aria-hidden="true"></span>吃货网</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单 ☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#featured" aria-current="true">美食精选</a></li>
+        <li><a href="#discover">探店内容</a></li>
+        <li><a href="#guide">吃货指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#about">关于吃货网</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">美食爱好者聚集地</span>
+        <h1 id="heroTitle">吃货网，让每一次<em>美食</em>相遇都值得回味</h1>
+        <p class="lead">吃货网汇集真实探店记录、家常菜谱与餐厅点评。无论你想找一间适合聚餐的馆子，还是周末在家做一道地道好菜，都能在这里获得清晰、好用的美食建议。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#featured">开始找吃的</a>
+          <a class="btn btn-ghost" href="#guide">看图学做菜</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12,480+</strong><span>条探店记录</span></div>
+          <div><strong>3,600+</strong><span>道家常菜谱</span></div>
+          <div><strong>86城</strong><span>美食覆盖</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80" alt="摆放在木桌上的多道中式美食，热气腾腾，是吃货网美食精选的封面图" width="1200" height="800" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <section id="featured" class="alt-bg" aria-labelledby="featuredTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">美食精选</span>
+        <h2 id="featuredTitle">本周值得一试的美食推荐</h2>
+        <p>由吃货网编辑与认证吃货共同挑选，涵盖街头小吃、地方菜系与精致餐厅，点击标签即可筛选你偏爱的风味。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="按风味筛选美食">
+        <button class="tag-btn" data-filter="all" aria-pressed="true">全部</button>
+        <button class="tag-btn" data-filter="street" aria-pressed="false">街头小吃</button>
+        <button class="tag-btn" data-filter="home" aria-pressed="false">家常味道</button>
+        <button class="tag-btn" data-filter="fine" aria-pressed="false">精致餐厅</button>
+        <button class="tag-btn" data-filter="sweet" aria-pressed="false">甜品烘焙</button>
+        <span class="filter-note" id="filterNote" aria-live="polite">当前显示 6 条美食推荐</span>
+      </div>
+
+      <div class="grid grid-3" id="cardGrid">
+        <article class="card" data-tag="street">
+          <figure><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80" alt="一碗红油牛肉面，撒着葱花与香菜，属于吃货网推荐的街头小吃" width="800" height="500" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="card-meta"><span class="badge hot">人气</span><span class="badge">街头小吃</span><span>人均 26 元</span></div>
+            <h3>老巷红油牛肉面：一碗汤底熬六小时</h3>
+            <p>面条现拉现煮，红油层次分明，牛肉软烂入味。工作日中午排队约十五分钟，建议错峰前往。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" aria-label="为这篇文章点赞"><span class="heart" aria-hidden="true">♡</span><span class="count">328</span></button>
+              <button class="icon-btn save-btn" type="button" aria-label="收藏这篇文章"><span aria-hidden="true">☆</span><span class="save-label">收藏</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="home">
+          <figure><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80" alt="一碗色彩丰富的家常时蔬拌饭，是吃货网首页推荐的健康家常味道" width="800" height="500" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="card-meta"><span class="badge">家常味道</span><span>人均 18 元</span></div>
+            <h3>时蔬拌饭：二十分钟搞定的下班晚餐</h3>
+            <p>用当季蔬菜配上一勺酱汁，油盐控制得住，营养却不打折，适合忙碌又想吃好的人群。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" aria-label="为这道菜谱点赞"><span class="heart" aria-hidden="true">♡</span><span class="count">215</span></button>
+              <button class="icon-btn save-btn" type="button" aria-label="收藏这道菜谱"><span aria-hidden="true">☆</span><span class="save-label">收藏</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="fine">
+          <figure><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="精致餐厅中摆盘讲究的主菜，灯光温暖，属于吃货网精选餐厅栏目" width="800" height="500" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="card-meta"><span class="badge hot">新店</span><span class="badge">精致餐厅</span><span>人均 210 元</span></div>
+            <h3>暖光小馆：把时令写进每一道菜单</h3>
+            <p>主厨每周更换菜单，强调食材产地与时令搭配，环境安静，适合纪念日与小型聚餐。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" aria-label="为这篇探店点赞"><span class="heart" aria-hidden="true">♡</span><span class="count">164</span></button>
+              <button class="icon-btn save-btn" type="button" aria-label="收藏这篇探店"><span aria-hidden="true">☆</span><span class="save-label">收藏</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="sweet">
+          <figure><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=80" alt="两只刚出炉的焦糖色甜点，是吃货网甜品烘焙推荐区域的内容" width="800" height="500" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="card-meta"><span class="badge">甜品烘焙</span><span>人均 42 元</span></div>
+            <h3>街角烘焙店：黄油香气先到，人后到</h3>
+            <p>每天下午三点出炉一轮可颂，外皮酥脆、内里松软，配一杯黑咖啡正好解腻。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" aria-label="为这篇甜品推荐点赞"><span class="heart" aria-hidden="true">♡</span><span class="count">276</span></button>
+              <button class="icon-btn save-btn" type="button" aria-label="收藏这篇甜品推荐"><span aria-hidden="true">☆</span><span class="save-label">收藏</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="street">
+          <figure><img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80" alt="夜市摊位上正在包制的手工小吃，属于吃货网的街头小吃推荐" width="800" height="500" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="card-meta"><span class="badge">街头小吃</span><span>人均 12 元</span></div>
+            <h3>夜市手工馄饨：一口一个的深夜安慰</h3>
+            <p>皮薄馅足，汤底用虾皮与紫菜提鲜。十点半以后人流渐少，是最舒服的宵夜时段。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" aria-label="为这篇夜市探店点赞"><span class="heart" aria-hidden="true">♡</span><span class="count">192</span></button>
+              <button class="icon-btn save-btn" type="button" aria-label="收藏这篇夜市探店"><span aria-hidden="true">☆</span><span class="save-label">收藏</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="home">
+          <figure><img src="https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=800&q=80" alt="砂锅中炖煮的清汤，汤色清亮，是吃货网家常味道推荐" width="800" height="500" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="card-meta"><span class="badge">家常味道</span><span>人均 30 元</span></div>
+            <h3>老火汤：把时间熬进一口清甜</h3>
+            <p>选三样主料加两样辅料，小火慢炖九十分钟，汤色清亮不浑浊，配米饭刚刚好。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" aria-label="为这篇汤品推荐点赞"><span class="heart" aria-hidden="true">♡</span><span class="count">147</span></button>
+              <button class="icon-btn save-btn" type="button" aria-label="收藏这篇汤品推荐"><span aria-hidden="true">☆</span><span class="save-label">收藏</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="discover" aria-labelledby="discoverTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">探店内容</span>
+        <h2 id="discoverTitle">吃货网的探店笔记与美食资讯</h2>
+        <p>真实记录每一家店的排队情况、招牌菜与性价比，让你在出门吃饭之前心里有数。</p>
+      </div>
+      <div class="article-list">
+        <article class="article-item">
+          <h3>工作日早市的烟火气：一条街能吃到八种早餐</h3>
+          <p>从六点到九点，早点摊陆续出摊。豆浆油条、煎包、锅贴、米线各占一角，价钱从三元到十二元不等。吃货网编辑实地走访一周，整理出避峰时段与最稳定的几摊，方便上班路上快速决策。</p>
+          <div class="article-foot">
+            <span class="badge">美食资讯</span><span>2026-12-18</span><span>阅读 4.2 万</span>
+            <button class="icon-btn copy-btn" type="button" data-url="https://www.chihuowang.example/discover/morning-market">复制链接</button>
+          </div>
+        </article>
+        <article class="article-item">
+          <h3>秋冬季甜品清单：暖胃不腻的五种做法</h3>
+          <p>气温下降，甜品的口感需求也随之变化。本篇整理了五种家庭可复刻的暖甜品，从红豆沙到姜汁撞奶，用料简单、步骤清晰，并附上糖量替换建议，便于控制整体甜度。</p>
+          <div class="article-foot">
+            <span class="badge">菜谱分享</span><span>2026-12-12</span><span>阅读 3.1 万</span>
+            <button class="icon-btn copy-btn" type="button" data-url="https://www.chihuowang.example/discover/warm-dessert">复制链接</button>
+          </div>
+        </article>
+        <article class="article-item">
+          <h3>如何判断一家餐厅值不值得排队</h3>
+          <p>看流水与翻台、看菜单精简程度、看出品速度，也看老客回头率。吃货网总结了四条现场判断标准，帮你把有限的排队时间花在真正值得的餐厅上。</p>
+          <div class="article-foot">
+            <span class="badge">餐厅点评</span><span>2026-12-05</span><span>阅读 5.6 万</span>
+            <button class="icon-btn copy-btn" type="button" data-url="https://www.chihuowang.example/discover/queue-guide">复制链接</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" class="alt-bg" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">吃货指南</span>
+        <h2 id="guideTitle">让美食体验更稳的四条实用建议</h2>
+        <p>吃货网长期与厨艺爱好者、探店作者交流，沉淀出一些简单但有效的方法，帮助你少走弯路。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="article-item">
+          <h3>1. 先定风味，再定餐厅</h3>
+          <p>很多人先看评分再挑店，结果口味不合。更稳妥的顺序是先锁定想吃辣、想吃鲜还是想吃清爽，再在同风味里按距离与价位筛选，踩雷概率会明显下降。</p>
+        </article>
+        <article class="article-item">
+          <h3>2. 看菜单结构，而不是看图片数量</h3>
+          <p>菜品数量少而集中的店，往往更容易把招牌菜做稳。菜单过长、品类跨国界的餐厅，需要更谨慎地评估其出品稳定性。</p>
+        </article>
+        <article class="article-item">
+          <h3>3. 家常菜的关键在火候与顺序</h3>
+          <p>同一道青椒炒肉，先炒肉还是先炒椒，口感差别很大。掌握下锅顺序与调味时机，比堆砌调料更接近“家常味”的本质。</p>
+        </article>
+        <article class="article-item">
+          <h3>4. 记录你的美食清单</h3>
+          <p>把愿意再去的店、想复刻的菜谱记录下来，形成自己的味觉档案。下一次聚餐选择时，这份清单比临时搜索更有参考价值。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">常见问题</span>
+        <h2 id="faqTitle">关于吃货网，你可能想问</h2>
+        <p>使用吃货网时最常被问到的问题，集中回答如下。</p>
+      </div>
+      <div class="grid" style="gap:.8rem">
+        <details class="faq">
+          <summary>吃货网的美食推荐内容是如何产生的？</summary>
+          <p>内容由主编团队与认证吃货共同产生。探店记录需包含到店时间、招牌菜与消费区间，菜谱需经过至少一次实际复刻验证后才会上线，确保描述与真实体验一致。</p>
+        </details>
+        <details class="faq">
+          <summary>我想投稿一篇探店笔记，应该怎么开始？</summary>
+          <p>在页面底部联系邮箱提交即可。建议写清地点、时段、人均消费与两道以上具体菜品的口感描述，越具体的内容越容易被编辑采用并推荐到美食精选栏目。</p>
+        </details>
+        <details class="faq">
+          <summary>网站上的菜谱适合厨房新手吗？</summary>
+          <p>适合。吃货网的菜谱统一标注准备时间、难度与关键火候，并附上失败常见原因。新手建议从难度一星的家常味道开始，按步骤完成后逐步进阶。</p>
+        </details>
+        <details class="faq">
+          <summary>为什么同一家餐厅在不同人的笔记里评价差别很大？</summary>
+          <p>餐厅出品会随时间段、客流与厨师排班变化。阅读时可以优先参考与自己用餐场景一致的记录，比如同样在周末晚间前往的探店笔记。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="alt-bg" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">关于吃货网</span>
+        <h2 id="aboutTitle">一群认真吃饭的人，认真做着美食内容</h2>
+      </div>
+      <div class="grid grid-2" style="align-items:center">
+        <div>
+          <p style="color:var(--ink-soft)">吃货网成立于对“吃”的持续好奇之上。我们相信，好的美食内容不是堆砌形容词，而是把一道菜在哪里、什么时候去、该怎么点、大概花多少钱讲清楚。</p>
+          <p style="color:var(--ink-soft)">从街头小吃到家庭餐桌，从地方菜系到甜品烘焙，吃货网持续更新探店笔记、菜谱与餐厅点评，逐年扩展覆盖城市与风味类型。我们希望每一位打开页面的人，都能更快找到那一口想吃的味道。</p>
+          <a class="btn btn-primary" href="mailto:hello@chihuowang.example">投稿或联系吃货网</a>
+        </div>
+        <figure style="margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg)">
+          <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1000&q=80" alt="朋友围坐在餐桌旁分享美食的聚餐场景，体现吃货网的美食社区氛围" width="1000" height="667" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-about">
+      <a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>吃货网</a>
+      <p>吃货网是面向美食爱好者的在线社区，提供美食推荐、探店指南、菜谱分享与餐厅点评，帮你发现值得专程前往的美味。</p>
+    </div>
+    <div>
+      <h4>页面导航</h4>
+      <ul>
+        <li><a href="#featured">美食精选</a></li>
+        <li><a href="#discover">探店内容</a></li>
+        <li><a href="#guide">吃货指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>热门话题</h4>
+      <ul>
+        <li><a href="#featured">街头小吃推荐</a></li>
+        <li><a href="#featured">家常菜谱分享</a></li>
+        <li><a href="#featured">精致餐厅探店</a></li>
+        <li><a href="#featured">甜品烘焙指南</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>联系吃货网</h4>
+      <ul>
+        <li><a href="mailto:hello@chihuowang.example">hello@chihuowang.example</a></li>
+        <li><a href="#about">编辑团队</a></li>
+        <li><a href="#faq">投稿说明</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap copyright">© 2026 吃货网 · 认真吃饭，认真记录 · 美食推荐与探店内容仅供用餐参考</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 标签筛选 */
+  var filterBtns = document.querySelectorAll('.tag-btn');
+  var cards = document.querySelectorAll('#cardGrid .card');
+  var note = document.getElementById('filterNote');
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      var f = btn.dataset.filter, shown = 0;
+      cards.forEach(function(card){
+        var ok = (f === 'all' || card.dataset.tag === f);
+        card.classList.toggle('hide', !ok);
+        if(ok) shown++;
+      });
+      note.textContent = '当前显示 ' + shown + ' 条美食推荐';
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.count');
+      var heart = btn.querySelector('.heart');
+      var n = parseInt(countEl.textContent, 10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        countEl.textContent = n - 1;
+        heart.textContent = '♡';
+      }else{
+        btn.classList.add('liked');
+        countEl.textContent = n + 1;
+        heart.textContent = '♥';
+      }
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var label = btn.querySelector('.save-label');
+      var saved = btn.classList.toggle('saved');
+      btn.querySelector('span').textContent = saved ? '★' : '☆';
+      label.textContent = saved ? '已收藏' : '收藏';
+      showToast(saved ? '已加入你的美食收藏夹' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = btn.dataset.url || location.href;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('链接已复制，去分享给朋友吧');
+        }, function(){
+          showToast('复制失败，请手动复制地址');
+        });
+      }else{
+        showToast('当前浏览器不支持自动复制');
+      }
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var navLinks = document.querySelectorAll('.main-nav a');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id = en.target.id;
+          navLinks.forEach(function(a){
+            var match = a.getAttribute('href') === '#' + id;
+            if(match){ a.setAttribute('aria-current','true'); }
+            else{ a.removeAttribute('aria-current'); }
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
